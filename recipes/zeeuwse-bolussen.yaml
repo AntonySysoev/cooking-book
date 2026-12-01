@@ -151,12 +151,6 @@ steps:
       оставь их под накрытием на 10–15 минут, чтобы клейковина расслабилась.
   - id: coat
     title: Покрыть сахаром
-    ingredients:
-      - ingredient: brown-sugar
-      - ingredient: white-sugar
-      - ingredient: cinnamon
-      - ingredient: coating-butter
-      - ingredient: cardamom
     instructions: >-
       Работай по одной заготовке. Слегка смочи поверхность водой. Раскатай
       в жгут 18–20 см и прокатай в обсыпке. Оставь на 5–8 минут, затем
