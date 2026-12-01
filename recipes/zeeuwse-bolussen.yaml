@@ -72,7 +72,7 @@ ingredients:
     quantity: 200
     unit: г
     group: coating
-    note: Подойдёт тёмный soft brown или basterdsuiker. Не используй один только крупный демерара: он хуже прилипает к тесту.
+    note: "Подойдёт тёмный soft brown или basterdsuiker. Не используй один только крупный демерара: он хуже прилипает к тесту."
   - id: white-sugar
     name: Мелкий белый сахар
     quantity: 50
