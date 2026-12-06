@@ -13,7 +13,9 @@
 
 ## Необязательные поля
 
-`description`, `subcategory`, `also_in`, `tags`, `time`, `equipment`, `ingredient_groups`, `tips`, `storage`.
+`description`, `subcategory`, `also_in`, `tags`, `time`, `equipment`, `ingredient_groups`, `tips`, `storage`, `default_multiplier`.
+
+`default_multiplier` задаёт начальный коэффициент конкретного рецепта (от 0.1 до 5). Если поле отсутствует, используется 1. Коэффициент применяется при первом открытии рецепта и после изменения его формулы; последующий выбор пользователя сохраняется отдельно.
 
 Поле `also_in` — необязательный список дополнительных категорий. Рецепт остаётся одним файлом и показывается в каждой указанной категории; основная категория `category` используется для подкатегории и оформления. Пример: `category: ice-cream` и `also_in: [desserts]`.
 
