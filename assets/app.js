@@ -34,7 +34,9 @@
       parts: (item.parts || []).map(part => ({ id: part.id, quantity: part.quantity, group: part.group }))
     }));
     const y = recipe.yield || {};
-    return JSON.stringify({ ingredients, yield: { quantity: y.quantity, quantity_min: y.quantity_min, quantity_max: y.quantity_max, unit: y.unit } });
+    const signature = { ingredients, yield: { quantity: y.quantity, quantity_min: y.quantity_min, quantity_max: y.quantity_max, unit: y.unit } };
+    if (recipe.default_multiplier !== undefined) signature.default_multiplier = recipe.default_multiplier;
+    return JSON.stringify(signature);
   }
   function saveCurrentRecipeState() {
     if (!state.currentRecipe) return;
@@ -401,8 +403,11 @@
     state.cookingMode = resumeCookingMode;
     const currentScaleSignature = recipeScaleSignature(recipe);
     const scaleFormulaChanged = savedProgress.scaleSignature !== currentScaleSignature;
+    const requestedDefault = Number(recipe.default_multiplier);
+    const defaultMultiplier = Number.isFinite(requestedDefault)
+      ? Math.min(MAX_MULTIPLIER, Math.max(MIN_MULTIPLIER, Math.round(requestedDefault * 100) / 100)) : 1;
     state.multiplier = scaleFormulaChanged || savedProgress.multiplier == null || !Number.isFinite(Number(savedProgress.multiplier))
-      ? 1 : Math.min(MAX_MULTIPLIER, Math.max(MIN_MULTIPLIER, Math.round(Number(savedProgress.multiplier) * 100) / 100));
+      ? defaultMultiplier : Math.min(MAX_MULTIPLIER, Math.max(MIN_MULTIPLIER, Math.round(Number(savedProgress.multiplier) * 100) / 100));
     state.checkedIngredients = new Set(Array.isArray(savedProgress.checkedIngredients) ? savedProgress.checkedIngredients : []);
     state.checkedShoppingItems = new Set(Array.isArray(savedProgress.checkedShoppingItems) ? savedProgress.checkedShoppingItems : []);
     state.currentStepIndex = Math.max(0, Math.min(Math.max(0, (recipe.steps || []).length - 1), Number.isInteger(savedProgress.currentStepIndex) ? savedProgress.currentStepIndex : 0));
