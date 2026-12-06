@@ -54,6 +54,10 @@ def validate_recipe(path: Path) -> list[str]:
         error("'title' must be a non-empty string")
     if not isinstance(data.get("category"), str) or not data.get("category", "").strip():
         error("'category' must be a non-empty category ID")
+    if "default_multiplier" in data:
+        value = data.get("default_multiplier")
+        if not is_number(value) or not 0.1 <= value <= 5:
+            error("'default_multiplier' must be a number from 0.1 to 5")
     categories_path = ROOT / "data" / "categories.yaml"
     known_categories: dict[str, set[str]] = {}
     if categories_path.exists():
