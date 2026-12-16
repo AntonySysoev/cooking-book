@@ -161,7 +161,14 @@ body[class*="category-"] { --accent:var(--category-ink); --accent-dark:var(--cat
   .toolbar { grid-template-columns:1fr; }
   .recipe-grid { grid-template-columns:1fr; }
   .recipe-card { min-height:0; }
-  .recipe-layout { grid-template-columns:1fr; }
+  .recipe-layout { display:flex; flex-direction:column; gap:16px; }
+  .recipe-info-column { display:contents; }
+  .recipe-layout .ingredients-panel { order:1; }
+  .recipe-layout .steps-panel { order:2; }
+  .recipe-layout .equipment-panel { order:3; }
+  .recipe-layout .tips-panel { order:4; }
+  .recipe-layout .storage-panel { order:5; }
+  .recipe-layout > .recipe-info-column > .panel + .panel { margin-top:0; }
   .panel { padding:18px; }
   .recipe-head { padding-bottom:18px; }
 }
@@ -326,8 +333,8 @@ html.high-contrast body.cooking-mode .cooking-nav-button { color:#000; backgroun
 .cooking-mode .recipe-meta,
 .cooking-mode .recipe-head .eyebrow { display:none; }
 .cooking-mode .recipe-layout { display:block; }
-.cooking-mode .recipe-layout > div:first-child { display:none; }
-.cooking-mode .recipe-layout > section { max-width:760px; margin:0 auto; }
+.cooking-mode .recipe-info-column { display:none; }
+.cooking-mode .recipe-layout > .steps-panel { max-width:760px; margin:0 auto; }
 .cooking-mode .step:not(.current-cooking-step) { display:none; }
 .cooking-mode .step { grid-template-columns:minmax(0,1fr); gap:0; padding:12px 0 8px; border-bottom:0; }
 .cooking-mode .step-number { display:none; }
