@@ -21,8 +21,8 @@ yield:
   unit: круглая буханка
 time:
   active_minutes: 35
-  total_minutes_min: 2370
-  total_minutes_max: 3090
+  total_minutes_min: 2000
+  total_minutes_max: 3120
 equipment:
   - Круглая ротанговая корзинка для расстойки диаметром 25 см
   - Чугунная сковорода для выпечки
@@ -85,7 +85,7 @@ ingredients:
     group: dough
   - id: dusting-flour
     name: Ржаная мука для подпыла
-    quantity: 20
+    quantity: 40
     unit: г
     group: shaping
     note: Ориентировочно для стола и корзинки; часть муки может остаться на поверхности.
