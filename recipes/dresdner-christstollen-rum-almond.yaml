@@ -85,7 +85,7 @@ ingredients:
         group: dough
   - id: milk
     name: Молоко 3–3,5%
-    quantity: 300
+    quantity: 270
     unit: г
     parts:
       - id: preferment
@@ -94,10 +94,10 @@ ingredients:
         group: dough
       - id: main
         name: В основное тесто
-        quantity: 140
+        quantity: 110
         group: dough
     note: >-
-      Всего 300 г молока: 160 г в опару и 140 г в основной замес. Количество
+      Всего 270 г молока: 160 г в опару и 110 г в основной замес. Количество
       рассчитано вместе с 50 г яйца и коричневым маслом: вода из яйца частично
       компенсирует влагу, испаряющуюся при подрумянивании масла. Не нужно
       дополнительно восстанавливать массу масла молоком.
@@ -273,7 +273,7 @@ steps:
         quantity: 300
         unit: г
       - id: main-milk
-        quantity: 140
+        quantity: 110
         unit: г
       - id: main-egg
         quantity: 50
