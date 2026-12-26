@@ -262,8 +262,6 @@ steps:
       - ingredient: egg
       - ingredient: sugar
         part: main
-      - ingredient: butter
-        part: dough
       - ingredient: salt
       - ingredient: lemon-zest
       - ingredient: vanilla
